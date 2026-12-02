@@ -1,0 +1,59 @@
+open Lean Meta Elab Command in
+/-- Quita el prefijo VMVChallenge de un nombre. -/
+def vmvStrip (n : Name) : Name := n.replacePrefix `VMVChallenge .anonymous
+
+open Lean in
+/-- Cambia cada constante VMVChallenge.X por X (la de la solución). -/
+partial def vmvRen (e : Expr) : Expr :=
+  e.replace fun
+    | .const n us => if (`VMVChallenge).isPrefixOf n then some (.const (vmvStrip n) us) else none
+    | .proj t i b => if (`VMVChallenge).isPrefixOf t then some (.proj (vmvStrip t) i (vmvRen b)) else none
+    | _ => none
+
+open Lean Meta in
+def vmvSame (a b : Expr) : MetaM Bool := do
+  if a == b then return true
+  try withTransparency .all <| isDefEq a b
+  catch _ => return false
+
+open Lean Meta in
+/-- Recorre una constante del reto y todo lo del reto que usa (estructuras, defs,
+instancias, constructores) y la compara con su gemela en la solución.
+`conValor` = comparar también el cuerpo (no para teoremas: el reto tiene `sorry`). -/
+partial def vmvVisit (n : Name) (conValor : Bool) : StateT (NameSet × Array String) MetaM Unit := do
+  if (← get).1.contains n then return
+  modify fun (s, e) => (s.insert n, e)
+  let env ← getEnv
+  let some c := env.find? n | return
+  let target := vmvStrip n
+  let some s := env.find? target
+    | modify fun (a, e) => (a, e.push s!"falta en la solución: {target}"); return
+  if !(← vmvSame (vmvRen c.type) s.type) then
+    modify fun (a, e) => (a, e.push s!"tipo distinto: {target}")
+  let mut refs := c.type.getUsedConstants
+  match c, s with
+  | .defnInfo d, .defnInfo d2 =>
+      if conValor then
+        if !(← vmvSame (vmvRen d.value) d2.value) then
+          modify fun (a, e) => (a, e.push s!"definición distinta: {target}")
+        refs := refs ++ d.value.getUsedConstants
+  | .inductInfo i, .inductInfo i2 =>
+      if i.ctors.length != i2.ctors.length || i.numParams != i2.numParams then
+        modify fun (a, e) => (a, e.push s!"estructura distinta: {target}")
+      refs := refs ++ i.ctors.toArray
+  | .thmInfo _, _ => pure ()
+  | .ctorInfo _, .ctorInfo _ => pure ()
+  | .defnInfo _, _ | .inductInfo _, _ =>
+      modify fun (a, e) => (a, e.push s!"clase de declaración distinta: {target}")
+  | _, _ => pure ()
+  for r in refs do
+    if (`VMVChallenge).isPrefixOf r then
+      vmvVisit r true
+
+open Lean Meta Elab Command in
+def vmvComparar (thm : Name) : CommandElabM Unit := do
+  let (_, (_, errs)) ← liftTermElabM <|
+    (vmvVisit (`VMVChallenge ++ thm) false).run ({}, #[])
+  for e in errs do
+    logInfo m!"VMV_DETAIL {thm} :: {e}"
+  logInfo m!"VMV_STATEMENT_MATCH {thm} = {errs.isEmpty}"

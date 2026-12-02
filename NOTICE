@@ -1,0 +1,20 @@
+Vertex Math Verify Studio
+Copyright 2026 Vertex Coders LLC
+
+This product is not affiliated with, endorsed by, or sponsored by OpenAI.
+
+It works with the repository openai/math (https://github.com/openai/math), published by OpenAI
+under the Apache License 2.0. That repository is downloaded separately by the user; none of its
+manuscripts or Lean files are included here. The README quotes the titles of the families
+whose results it reports.
+
+It can optionally use:
+- nanoda_lib (https://github.com/ammkrn/nanoda_lib), an independent Lean 4 type checker.
+- lean4export (https://github.com/leanprover/lean4export), the Lean export tool.
+- comparator (https://github.com/leanprover/comparator), referenced in the reproducible reports.
+These are separate projects under their own licenses and are not distributed with this product.
+
+The web interface bundles KaTeX (MIT), Angular and Angular Material (MIT), marked (MIT),
+DOMPurify (Apache-2.0 / MPL-2.0), Material Symbols (Apache-2.0) and
+fonts from the Fontsource project (IBM Plex, Source Serif 4; SIL Open Font License), under their own
+licenses.

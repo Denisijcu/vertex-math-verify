@@ -1,0 +1,27 @@
+# Manuscrito del libro: nunca va al repo
+libro/
+
+# Clones de OpenAI (se bajan aparte)
+openai-math/
+openai-math-old/
+
+# Entorno y artefactos locales
+mcp/.venv/
+__pycache__/
+*.pyc
+resultados/logs/
+resultados/checks/
+elan-init.ps1
+
+# App
+app/backend/.venv/
+app/frontend/node_modules/
+app/frontend/.angular/
+tools/
+resultados/checks/*.ndjson
+resultados/revisiones.json
+
+# Se regenera solo desde openai-math (lleva textos de OpenAI)
+resultados/catalogo.json
+# Copia vieja de la guía (la guía viva está en Claude Docs)
+Guía de Vertex Math Verify Studio.md

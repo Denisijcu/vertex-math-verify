@@ -1,0 +1,2043 @@
+[
+  {
+    "id": "AbhyankarSathaye-20261129-140337",
+    "reto": "AbhyankarSathaye",
+    "inicio": "2026-11-29T14:03:37",
+    "modulo_solucion": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\AbhyankarSathaye-20261129-140337.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T14:05:02",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PlaneColoring-20261129-140502",
+    "reto": "PlaneColoring",
+    "inicio": "2026-11-29T14:05:02",
+    "modulo_solucion": "OAI.Geometry.PlaneColoring.Main",
+    "teoremas": [
+      "OAI.Problem160.properColoring_seven"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PlaneColoring-20261129-140502.log",
+    "build_ok": false,
+    "axiomas": {},
+    "enunciado_coincide": {},
+    "veredicto": "FALLO_BUILD",
+    "fin": "2026-11-29T14:09:44",
+    "explicacion": "El módulo de la solución no compila."
+  },
+  {
+    "id": "HilbertCrouzeix-20261129-140944",
+    "reto": "HilbertCrouzeix",
+    "inicio": "2026-11-29T14:09:44",
+    "modulo_solucion": "OAI.Analysis.HilbertCrouzeix.Main",
+    "teoremas": [
+      "OAI.HilbertCrouzeix.numericalClosure_geometry",
+      "OAI.HilbertCrouzeix.exists_finite_compression",
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit",
+      "OAI.HilbertCrouzeix.zeroConclusion"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HilbertCrouzeix-20261129-140944.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HilbertCrouzeix.numericalClosure_geometry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.exists_finite_compression": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.zeroConclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HilbertCrouzeix.numericalClosure_geometry": true,
+      "OAI.HilbertCrouzeix.exists_finite_compression": true,
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit": true,
+      "OAI.HilbertCrouzeix.zeroConclusion": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T14:16:36",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HadamardCubeFiber-20261129-141636",
+    "reto": "HadamardCubeFiber",
+    "inicio": "2026-11-29T14:16:36",
+    "modulo_solucion": "OAI.LinearAlgebra.Hadamard.Main",
+    "teoremas": [
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HadamardCubeFiber-20261129-141636.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T14:21:14",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "TruffetCounterexample-20261129-142114",
+    "reto": "TruffetCounterexample",
+    "inicio": "2026-11-29T14:21:14",
+    "modulo_solucion": "OAI.Optimization.Tropical.TruffetCounterexample",
+    "teoremas": [
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\TruffetCounterexample-20261129-142114.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": false
+    },
+    "veredicto": "ENUNCIADO_DISTINTO",
+    "fin": "2026-11-29T14:24:16",
+    "explicacion": "La prueba compila, pero demuestra algo distinto a lo que enuncia el reto."
+  },
+  {
+    "id": "FiniteCongruenceGraph-20261129-142416",
+    "reto": "FiniteCongruenceGraph",
+    "inicio": "2026-11-29T14:24:16",
+    "modulo_solucion": "OAI.Algebra.Universal.GraphCriterion",
+    "teoremas": [
+      "OAI.FiniteCongruence.graph_criterion"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\FiniteCongruenceGraph-20261129-142416.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.FiniteCongruence.graph_criterion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.FiniteCongruence.graph_criterion": false
+    },
+    "veredicto": "ENUNCIADO_DISTINTO",
+    "fin": "2026-11-29T14:25:33",
+    "explicacion": "La prueba compila, pero demuestra algo distinto a lo que enuncia el reto."
+  },
+  {
+    "id": "PlanarAndersonSpectrum-20261129-142533",
+    "reto": "PlanarAndersonSpectrum",
+    "inicio": "2026-11-29T14:25:33",
+    "modulo_solucion": "OAI.MathematicalPhysics.PlanarAnderson.Spectrum",
+    "teoremas": [
+      "OAI.PlanarAnderson.anderson_spectrum_ae"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PlanarAndersonSpectrum-20261129-142533.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.PlanarAnderson.anderson_spectrum_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.PlanarAnderson.anderson_spectrum_ae": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T14:28:17",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "GrahamSpherical-20261129-142817",
+    "reto": "GrahamSpherical",
+    "inicio": "2026-11-29T14:28:17",
+    "modulo_solucion": "OAI.Combinatorics.SphericalRamsey.Main",
+    "teoremas": [
+      "OAI.GrahamSpherical.full_main"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\GrahamSpherical-20261129-142817.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.GrahamSpherical.full_main": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.GrahamSpherical.full_main": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T14:31:19",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "KaplanskyDirectFiniteness-20261129-143119",
+    "reto": "KaplanskyDirectFiniteness",
+    "inicio": "2026-11-29T14:31:19",
+    "modulo_solucion": "OAI.RingTheory.DirectFiniteness.Main",
+    "teoremas": [
+      "OAI.KaplanskyCounterexample.main_theorem"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\KaplanskyDirectFiniteness-20261129-143119.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.KaplanskyCounterexample.main_theorem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.KaplanskyCounterexample.main_theorem": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T15:24:03",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "Hirsch-20261129-152403",
+    "reto": "Hirsch",
+    "inicio": "2026-11-29T15:24:03",
+    "modulo_solucion": "OAI.Geometry.Hirsch.Main",
+    "teoremas": [
+      "OAI.Geometry.Hirsch.main",
+      "OAI.Geometry.Hirsch.theorem_1_1",
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter",
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials",
+      "OAI.Geometry.Hirsch.not_polynomialHirsch",
+      "OAI.Geometry.Hirsch.theorem_1_2"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\Hirsch-20261129-152403.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.Geometry.Hirsch.main": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.Geometry.Hirsch.main": false,
+      "OAI.Geometry.Hirsch.theorem_1_1": false,
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": false,
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": false,
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": false,
+      "OAI.Geometry.Hirsch.theorem_1_2": false
+    },
+    "veredicto": "ENUNCIADO_DISTINTO",
+    "fin": "2026-11-29T16:00:44",
+    "explicacion": "La prueba compila, pero demuestra algo distinto a lo que enuncia el reto."
+  },
+  {
+    "id": "HadwigerCounterexample-20261129-160044",
+    "reto": "HadwigerCounterexample",
+    "inicio": "2026-11-29T16:00:44",
+    "modulo_solucion": "OAI.Combinatorics.HadwigerCounterexample.Main",
+    "teoremas": [
+      "OAI.HadwigerCounterexample.exists_counterexamples",
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HadwigerCounterexample-20261129-160044.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HadwigerCounterexample.exists_counterexamples": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HadwigerCounterexample.exists_counterexamples": true,
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture": true
+    },
+    "veredicto": "VERIFICADO",
+    "fin": "2026-11-29T16:43:40",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PlaneColoring-20261129-164408",
+    "reto": "PlaneColoring",
+    "inicio": "2026-11-29T16:44:08",
+    "modulo_solucion": "OAI.Geometry.PlaneColoring.Main",
+    "teoremas": [
+      "OAI.Problem160.properColoring_seven"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PlaneColoring-20261129-164408.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.Problem160.properColoring_seven": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.Problem160.properColoring_seven": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "fin": "2026-11-29T16:47:32",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "AbhyankarSathaye-20261130-005759",
+    "reto": "AbhyankarSathaye",
+    "inicio": "2026-11-30T00:57:59",
+    "modulo_solucion": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\AbhyankarSathaye-20261130-005759.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T01:00:18",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "QuasiRiemannHypothesis-20261130-013625",
+    "reto": "QuasiRiemannHypothesis",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T01:36:25",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Nonvanishing",
+    "teoremas": [
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\QuasiRiemannHypothesis-20261130-013625.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 3,
+    "diferencias": [],
+    "fin": "2026-11-30T11:32:18",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "DirichletSevenEighths-20261130-113218",
+    "reto": "DirichletSevenEighths",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T11:32:18",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Nonvanishing",
+    "teoremas": [
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\DirichletSevenEighths-20261130-113218.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T11:34:27",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HeckeSevenEighths-20261130-113427",
+    "reto": "HeckeSevenEighths",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T11:34:27",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+    "teoremas": [
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HeckeSevenEighths-20261130-113427.log",
+    "build_ok": true,
+    "axiomas": {},
+    "enunciado_coincide": {},
+    "veredicto": "ERROR",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "error_enunciado": [],
+    "fin": "2026-11-30T11:37:09",
+    "explicacion": "Error interno del verificador."
+  },
+  {
+    "id": "SiegelZeros-20261130-115805",
+    "reto": "SiegelZeros",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T11:58:05",
+    "modulo_solucion": "OAI.NumberTheory.SiegelZeros.Main",
+    "teoremas": [
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap",
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\SiegelZeros-20261130-115805.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap": true,
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 2,
+    "diferencias": [],
+    "fin": "2026-11-30T12:40:27",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HeckeSevenEighths-20261130-125001",
+    "reto": "HeckeSevenEighths",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T12:50:01",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+    "teoremas": [
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HeckeSevenEighths-20261130-125001.log",
+    "build_ok": true,
+    "axiomas": {},
+    "enunciado_coincide": {},
+    "veredicto": "ERROR",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "error_enunciado": [],
+    "fin": "2026-11-30T12:55:27",
+    "explicacion": "Error interno del verificador."
+  },
+  {
+    "id": "TruffetCounterexample-20261130-131135",
+    "reto": "TruffetCounterexample",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T13:11:35",
+    "modulo_solucion": "OAI.Optimization.Tropical.TruffetCounterexample",
+    "teoremas": [
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\TruffetCounterexample-20261130-131135.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T13:14:07",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "FiniteCongruenceGraph-20261130-131407",
+    "reto": "FiniteCongruenceGraph",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T13:14:07",
+    "modulo_solucion": "OAI.Algebra.Universal.GraphCriterion",
+    "teoremas": [
+      "OAI.FiniteCongruence.graph_criterion"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\FiniteCongruenceGraph-20261130-131407.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.FiniteCongruence.graph_criterion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.FiniteCongruence.graph_criterion": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T13:14:59",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "Hirsch-20261130-131459",
+    "reto": "Hirsch",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T13:14:59",
+    "modulo_solucion": "OAI.Geometry.Hirsch.Main",
+    "teoremas": [
+      "OAI.Geometry.Hirsch.main",
+      "OAI.Geometry.Hirsch.theorem_1_1",
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter",
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials",
+      "OAI.Geometry.Hirsch.not_polynomialHirsch",
+      "OAI.Geometry.Hirsch.theorem_1_2"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\Hirsch-20261130-131459.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.Geometry.Hirsch.main": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.Geometry.Hirsch.main": true,
+      "OAI.Geometry.Hirsch.theorem_1_1": true,
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": true,
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": true,
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": true,
+      "OAI.Geometry.Hirsch.theorem_1_2": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T13:16:18",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HeckeSevenEighths-20261130-132936",
+    "reto": "HeckeSevenEighths",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T13:29:36",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+    "teoremas": [
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HeckeSevenEighths-20261130-132936.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {},
+    "veredicto": "VERIFICADO_SIN_ENUNCIADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "error_enunciado": [
+      "E:\\vertex-math-verify\\resultados\\checks\\HeckeSevenEighths_enunciado.lean:1:0: error: failed to read file 'E:\\vertex-math-verify\\openai-math\\lean\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\\Mathlib\\CategoryTheory\\Limits\\FormalCoproducts\\Basic.olean'"
+    ],
+    "fin": "2026-11-30T13:38:17",
+    "explicacion": "Compila y los axiomas están bien, pero no se pudo comparar el enunciado."
+  },
+  {
+    "id": "HeckeSevenEighths-20261130-134022",
+    "reto": "HeckeSevenEighths",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T13:40:22",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+    "teoremas": [
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HeckeSevenEighths-20261130-134022.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T13:51:25",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "Catalan-20261130-210031",
+    "reto": "Catalan",
+    "version": "0.2.0",
+    "inicio": "2026-11-30T21:00:31",
+    "modulo_solucion": "OAI.NumberTheory.Catalan.Main",
+    "teoremas": [
+      "OAI.InternalCatalan.catalan_irrational"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\Catalan-20261130-210031.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.InternalCatalan.catalan_irrational": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.InternalCatalan.catalan_irrational": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T21:59:02",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "AbhyankarSathaye-20261130-221839",
+    "reto": "AbhyankarSathaye",
+    "version": "0.3.0",
+    "inicio": "2026-11-30T22:18:39",
+    "modulo_solucion": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\AbhyankarSathaye-20261130-221839.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T22:22:48",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "CommutingDerivations-20261130-222844",
+    "reto": "CommutingDerivations",
+    "version": "0.3.0",
+    "inicio": "2026-11-30T22:28:44",
+    "modulo_solucion": "OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\CommutingDerivations-20261130-222844.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T22:31:36",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "StableCoordinateFour-20261130-223206",
+    "reto": "StableCoordinateFour",
+    "version": "0.3.0",
+    "inicio": "2026-11-30T22:32:06",
+    "modulo_solucion": "OAI.AlgebraicGeometry.StableCoordinate.Principal",
+    "teoremas": [
+      "OAI.StableCoordinate.principal_package"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\StableCoordinateFour-20261130-223206.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.StableCoordinate.principal_package": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.StableCoordinate.principal_package": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-11-30T22:50:30",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PerfectCompleteness-20261130-230703",
+    "reto": "PerfectCompleteness",
+    "version": "0.3.0",
+    "inicio": "2026-11-30T23:07:03",
+    "modulo_solucion": "OAI.Computability.PerfectCompleteness.Main",
+    "teoremas": [
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PerfectCompleteness-20261130-230703.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-12-01T00:38:50",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "TruffetCounterexample-20261201-031040",
+    "reto": "TruffetCounterexample",
+    "version": "0.3.0",
+    "inicio": "2026-12-01T03:10:40",
+    "modulo_solucion": "OAI.Optimization.Tropical.TruffetCounterexample",
+    "teoremas": [
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\TruffetCounterexample-20261201-031040.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-12-01T03:28:09",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "RandomizedMeanPayoff-20261201-114305",
+    "reto": "RandomizedMeanPayoff",
+    "version": "0.3.0",
+    "inicio": "2026-12-01T11:43:05",
+    "modulo_solucion": "OAI.Computability.RandomMean.Main",
+    "teoremas": [
+      "OAI.randomized_quasipolynomial_mean_payoff"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\RandomizedMeanPayoff-20261201-114305.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.randomized_quasipolynomial_mean_payoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.randomized_quasipolynomial_mean_payoff": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "fin": "2026-12-01T12:29:21",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "OrdinaryElliott-20261201-123107",
+    "reto": "OrdinaryElliott",
+    "version": "0.3.0",
+    "inicio": "2026-12-01T12:31:07",
+    "modulo_solucion": "OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main",
+    "teoremas": [
+      "OAI.OrdinaryCorrelations.binary_corrected_elliott"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\OrdinaryElliott-20261201-123107.log",
+    "build_ok": false,
+    "axiomas": {},
+    "enunciado_coincide": {},
+    "veredicto": "FALLO_BUILD",
+    "reintentos_build": 0,
+    "fin": "2026-12-01T13:28:55",
+    "explicacion": "El módulo de la solución no compila."
+  },
+  {
+    "id": "AbhyankarSathaye-20261201-212358",
+    "reto": "AbhyankarSathaye",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:23:58",
+    "modulo_solucion": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\AbhyankarSathaye-20261201-212358.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 61.2,
+      "declaraciones": 13555
+    },
+    "fin": "2026-12-01T21:26:11",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PlaneColoring-20261201-213157",
+    "reto": "PlaneColoring",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:31:57",
+    "modulo_solucion": "OAI.Geometry.PlaneColoring.Main",
+    "teoremas": [
+      "OAI.Problem160.properColoring_seven"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PlaneColoring-20261201-213157.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.Problem160.properColoring_seven": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.Problem160.properColoring_seven": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 77.5,
+      "declaraciones": 18649
+    },
+    "fin": "2026-12-01T21:43:53",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HilbertCrouzeix-20261201-214353",
+    "reto": "HilbertCrouzeix",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:43:53",
+    "modulo_solucion": "OAI.Analysis.HilbertCrouzeix.Main",
+    "teoremas": [
+      "OAI.HilbertCrouzeix.numericalClosure_geometry",
+      "OAI.HilbertCrouzeix.exists_finite_compression",
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit",
+      "OAI.HilbertCrouzeix.zeroConclusion"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HilbertCrouzeix-20261201-214353.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HilbertCrouzeix.numericalClosure_geometry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.exists_finite_compression": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HilbertCrouzeix.zeroConclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HilbertCrouzeix.numericalClosure_geometry": true,
+      "OAI.HilbertCrouzeix.exists_finite_compression": true,
+      "OAI.HilbertCrouzeix.rational_denominator_isUnit": true,
+      "OAI.HilbertCrouzeix.zeroConclusion": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 322.2,
+      "declaraciones": 51819
+    },
+    "fin": "2026-12-01T21:47:48",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HadamardCubeFiber-20261201-214748",
+    "reto": "HadamardCubeFiber",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:47:48",
+    "modulo_solucion": "OAI.LinearAlgebra.Hadamard.Main",
+    "teoremas": [
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HadamardCubeFiber-20261201-214748.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 87.9,
+      "declaraciones": 20175
+    },
+    "fin": "2026-12-01T21:50:48",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PlanarAndersonSpectrum-20261201-215048",
+    "reto": "PlanarAndersonSpectrum",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:50:48",
+    "modulo_solucion": "OAI.MathematicalPhysics.PlanarAnderson.Spectrum",
+    "teoremas": [
+      "OAI.PlanarAnderson.anderson_spectrum_ae"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PlanarAndersonSpectrum-20261201-215048.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.PlanarAnderson.anderson_spectrum_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.PlanarAnderson.anderson_spectrum_ae": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 216.9,
+      "declaraciones": 40738
+    },
+    "fin": "2026-12-01T21:54:01",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "GrahamSpherical-20261201-215401",
+    "reto": "GrahamSpherical",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:54:01",
+    "modulo_solucion": "OAI.Combinatorics.SphericalRamsey.Main",
+    "teoremas": [
+      "OAI.GrahamSpherical.full_main"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\GrahamSpherical-20261201-215401.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.GrahamSpherical.full_main": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.GrahamSpherical.full_main": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 202.0,
+      "declaraciones": 36409
+    },
+    "fin": "2026-12-01T21:56:03",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "KaplanskyDirectFiniteness-20261201-215603",
+    "reto": "KaplanskyDirectFiniteness",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T21:56:03",
+    "modulo_solucion": "OAI.RingTheory.DirectFiniteness.Main",
+    "teoremas": [
+      "OAI.KaplanskyCounterexample.main_theorem"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\KaplanskyDirectFiniteness-20261201-215603.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.KaplanskyCounterexample.main_theorem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.KaplanskyCounterexample.main_theorem": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 624.8,
+      "declaraciones": 82066
+    },
+    "fin": "2026-12-01T22:00:24",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HadwigerCounterexample-20261201-220024",
+    "reto": "HadwigerCounterexample",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:00:24",
+    "modulo_solucion": "OAI.Combinatorics.HadwigerCounterexample.Main",
+    "teoremas": [
+      "OAI.HadwigerCounterexample.exists_counterexamples",
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HadwigerCounterexample-20261201-220024.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.HadwigerCounterexample.exists_counterexamples": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.HadwigerCounterexample.exists_counterexamples": true,
+      "OAI.HadwigerCounterexample.not_hadwiger_conjecture": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 300.0,
+      "declaraciones": 40877
+    },
+    "fin": "2026-12-01T22:03:55",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "FiniteCongruenceGraph-20261201-220355",
+    "reto": "FiniteCongruenceGraph",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:03:55",
+    "modulo_solucion": "OAI.Algebra.Universal.GraphCriterion",
+    "teoremas": [
+      "OAI.FiniteCongruence.graph_criterion"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\FiniteCongruenceGraph-20261201-220355.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.FiniteCongruence.graph_criterion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.FiniteCongruence.graph_criterion": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 10.8,
+      "declaraciones": 3375
+    },
+    "fin": "2026-12-01T22:05:07",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "TruffetCounterexample-20261201-220507",
+    "reto": "TruffetCounterexample",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:05:07",
+    "modulo_solucion": "OAI.Optimization.Tropical.TruffetCounterexample",
+    "teoremas": [
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\TruffetCounterexample-20261201-220507.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.TruffetV4Counterexample.finite_execution_not_optimal": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 30.3,
+      "declaraciones": 8072
+    },
+    "fin": "2026-12-01T22:07:50",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "Hirsch-20261201-220750",
+    "reto": "Hirsch",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:07:50",
+    "modulo_solucion": "OAI.Geometry.Hirsch.Main",
+    "teoremas": [
+      "OAI.Geometry.Hirsch.main",
+      "OAI.Geometry.Hirsch.theorem_1_1",
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter",
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials",
+      "OAI.Geometry.Hirsch.not_polynomialHirsch",
+      "OAI.Geometry.Hirsch.theorem_1_2"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\Hirsch-20261201-220750.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.Geometry.Hirsch.main": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.Geometry.Hirsch.theorem_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.Geometry.Hirsch.main": true,
+      "OAI.Geometry.Hirsch.theorem_1_1": true,
+      "OAI.Geometry.Hirsch.superpolynomial_graph_diameter": true,
+      "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials": true,
+      "OAI.Geometry.Hirsch.not_polynomialHirsch": true,
+      "OAI.Geometry.Hirsch.theorem_1_2": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 229.3,
+      "declaraciones": 37157
+    },
+    "fin": "2026-12-01T22:09:53",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "CommutingDerivations-20261201-220953",
+    "reto": "CommutingDerivations",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:09:53",
+    "modulo_solucion": "OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain",
+    "teoremas": [
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\CommutingDerivations-20261201-220953.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 80.6,
+      "declaraciones": 15323
+    },
+    "fin": "2026-12-01T22:11:22",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "StableCoordinateFour-20261201-221122",
+    "reto": "StableCoordinateFour",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:11:22",
+    "modulo_solucion": "OAI.AlgebraicGeometry.StableCoordinate.Principal",
+    "teoremas": [
+      "OAI.StableCoordinate.principal_package"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\StableCoordinateFour-20261201-221122.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.StableCoordinate.principal_package": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.StableCoordinate.principal_package": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 229.1,
+      "declaraciones": 35247
+    },
+    "fin": "2026-12-01T22:14:29",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "RandomizedMeanPayoff-20261201-221429",
+    "reto": "RandomizedMeanPayoff",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:14:29",
+    "modulo_solucion": "OAI.Computability.RandomMean.Main",
+    "teoremas": [
+      "OAI.randomized_quasipolynomial_mean_payoff"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\RandomizedMeanPayoff-20261201-221429.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.randomized_quasipolynomial_mean_payoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.randomized_quasipolynomial_mean_payoff": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "error",
+      "nucleo": "nanoda",
+      "mb": 146.5,
+      "detalle": "código 134: thread 'thread_3' (608) has overflowed its stack\nfatal runtime error: stack overflow, aborting"
+    },
+    "fin": "2026-12-01T22:17:42",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "DirichletSevenEighths-20261201-221742",
+    "reto": "DirichletSevenEighths",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:17:42",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Nonvanishing",
+    "teoremas": [
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\DirichletSevenEighths-20261201-221742.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 1613.8,
+      "declaraciones": 125027
+    },
+    "fin": "2026-12-01T22:29:19",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "SiegelZeros-20261201-222919",
+    "reto": "SiegelZeros",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:29:19",
+    "modulo_solucion": "OAI.NumberTheory.SiegelZeros.Main",
+    "teoremas": [
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap",
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\SiegelZeros-20261201-222919.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap": true,
+      "OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 1214.9,
+      "declaraciones": 122700
+    },
+    "fin": "2026-12-01T22:36:38",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "QuasiRiemannHypothesis-20261201-223638",
+    "reto": "QuasiRiemannHypothesis",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:36:38",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Nonvanishing",
+    "teoremas": [
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\QuasiRiemannHypothesis-20261201-223638.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 1617.2,
+      "declaraciones": 125201
+    },
+    "fin": "2026-12-01T22:44:41",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "HeckeSevenEighths-20261201-224441",
+    "reto": "HeckeSevenEighths",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:44:41",
+    "modulo_solucion": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+    "teoremas": [
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\HeckeSevenEighths-20261201-224441.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 1616.1,
+      "declaraciones": 124996
+    },
+    "fin": "2026-12-01T22:51:19",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "Catalan-20261201-225119",
+    "reto": "Catalan",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T22:51:19",
+    "modulo_solucion": "OAI.NumberTheory.Catalan.Main",
+    "teoremas": [
+      "OAI.InternalCatalan.catalan_irrational"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\Catalan-20261201-225119.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.InternalCatalan.catalan_irrational": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.InternalCatalan.catalan_irrational": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 794.1,
+      "declaraciones": 88413
+    },
+    "fin": "2026-12-01T23:05:46",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "PerfectCompleteness-20261201-230546",
+    "reto": "PerfectCompleteness",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T23:05:46",
+    "modulo_solucion": "OAI.Computability.PerfectCompleteness.Main",
+    "teoremas": [
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\PerfectCompleteness-20261201-230546.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.PerfectCompleteness.Theorem11.exists_reduction": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 601.8,
+      "declaraciones": 65206
+    },
+    "fin": "2026-12-01T23:11:32",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "OrdinaryElliott-20261201-231132",
+    "reto": "OrdinaryElliott",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T23:11:32",
+    "modulo_solucion": "OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main",
+    "teoremas": [
+      "OAI.OrdinaryCorrelations.binary_corrected_elliott"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\OrdinaryElliott-20261201-231132.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.OrdinaryCorrelations.binary_corrected_elliott": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.OrdinaryCorrelations.binary_corrected_elliott": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 655.6,
+      "declaraciones": 81216
+    },
+    "fin": "2026-12-01T23:31:34",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "RandomizedMeanPayoff-20261201-235233",
+    "reto": "RandomizedMeanPayoff",
+    "version": "0.4.0",
+    "inicio": "2026-12-01T23:52:33",
+    "modulo_solucion": "OAI.Computability.RandomMean.Main",
+    "teoremas": [
+      "OAI.randomized_quasipolynomial_mean_payoff"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\RandomizedMeanPayoff-20261201-235233.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.randomized_quasipolynomial_mean_payoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.randomized_quasipolynomial_mean_payoff": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 146.5,
+      "declaraciones": 24491
+    },
+    "fin": "2026-12-01T23:56:53",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "OrdinaryTwoPointCorrelations-20261202-003214",
+    "reto": "OrdinaryTwoPointCorrelations",
+    "version": "0.4.0",
+    "inicio": "2026-12-02T00:32:14",
+    "modulo_solucion": "OAI.NumberTheory.TwoPointCorrelations.FinalMain",
+    "teoremas": [
+      "OAI.OrdinaryTwoPointCorrelations.liouville_log_saving",
+      "OAI.OrdinaryTwoPointCorrelations.binary_corrected_elliott",
+      "OAI.OrdinaryTwoPointCorrelations.affine_corrected_elliott"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\OrdinaryTwoPointCorrelations-20261202-003214.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.OrdinaryTwoPointCorrelations.liouville_log_saving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.OrdinaryTwoPointCorrelations.binary_corrected_elliott": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.OrdinaryTwoPointCorrelations.affine_corrected_elliott": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.OrdinaryTwoPointCorrelations.liouville_log_saving": true,
+      "OAI.OrdinaryTwoPointCorrelations.binary_corrected_elliott": true,
+      "OAI.OrdinaryTwoPointCorrelations.affine_corrected_elliott": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 1,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 930.6,
+      "declaraciones": 96644
+    },
+    "fin": "2026-12-02T02:33:25",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  },
+  {
+    "id": "JointDickman-20261202-025526",
+    "reto": "JointDickman",
+    "version": "0.4.0",
+    "inicio": "2026-12-02T02:55:26",
+    "modulo_solucion": "OAI.NumberTheory.JointDickman.PaperMain",
+    "teoremas": [
+      "OAI.JointDickmanPaper.joint_law",
+      "OAI.JointDickmanPaper.increasing_order",
+      "OAI.JointDickmanPaper.decreasing_order"
+    ],
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "log": "E:\\vertex-math-verify\\resultados\\logs\\JointDickman-20261202-025526.log",
+    "build_ok": true,
+    "axiomas": {
+      "OAI.JointDickmanPaper.joint_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.JointDickmanPaper.increasing_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OAI.JointDickmanPaper.decreasing_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "enunciado_coincide": {
+      "OAI.JointDickmanPaper.joint_law": true,
+      "OAI.JointDickmanPaper.increasing_order": true,
+      "OAI.JointDickmanPaper.decreasing_order": true
+    },
+    "veredicto": "VERIFICADO",
+    "reintentos_build": 0,
+    "diferencias": [],
+    "segundo_nucleo": {
+      "estado": "ok",
+      "nucleo": "nanoda",
+      "mb": 862.9,
+      "declaraciones": 90454
+    },
+    "fin": "2026-12-02T05:20:43",
+    "explicacion": "Compila, el enunciado coincide con el oficial y solo usa axiomas permitidos."
+  }
+]
