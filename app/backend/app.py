@@ -73,7 +73,7 @@ def familia(numero: int) -> dict:
     f = herramientas.ver_familia(numero)
     if "error" in f:
         raise HTTPException(404, f["error"])
-    f["revisiones"] = {r: revision.resumen_revisiones(r) for r in f.get("retos", [])}
+    f["revisiones"] = {r: revision.resumen_revisiones(r) for r in f.get("retos", []) + f.get("retos_vmf", [])}
     return f
 
 
@@ -264,7 +264,9 @@ def _historial_compacto(reto: str = "") -> dict:
     Siempre va el total de la PC; si el modelo pide un reto, se añade ese aparte.
     (En inglés el modelo de 2B pasó reto='AbhyankarSathaye' sin que nadie lo pidiera
     y contestó que solo había uno.)"""
-    estado = verificador.estado_actual()
+    todo = verificador.estado_actual()
+    extra = {n for n, i in catalogo.cargar()["retos"].items() if i.get("origen", "openai") != "openai"}
+    estado = {r: v for r, v in todo.items() if r not in extra}
     grupos: dict[str, list[str]] = {}
     for r, v in sorted(estado.items()):
         grupos.setdefault(v, []).append(r)
@@ -272,8 +274,13 @@ def _historial_compacto(reto: str = "") -> dict:
         "total_retos_probados_en_esta_pc": len(estado),
         "conteo_por_veredicto": {v: len(rs) for v, rs in grupos.items()},
         "retos_por_veredicto": grupos,
-        "nota": "Usa estos números tal cual / use these numbers as they are. VERIFICADO = verified.",
+        "nota": "Usa estos números tal cual / use these numbers as they are. VERIFICADO = verified. "
+                "Son retos de OpenAI; los de vertex-math-formalize van aparte / these are OpenAI's challenges; "
+                "vertex-math-formalize ones are listed separately.",
     }
+    propios = {r: v for r, v in sorted(todo.items()) if r in extra}
+    if propios:
+        out["retos_vertex_math_formalize"] = propios
     if reto:
         out["reto_consultado"] = {"reto": reto, "veredicto": estado.get(reto, "SIN_VERIFICAR / not verified")}
     return out

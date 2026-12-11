@@ -30,6 +30,7 @@ type Pregunta = 'hipotesis' | 'definiciones' | 'fuerza' | 'cuantificadores';
       }
       <h1>{{ i18n.t('h1Revisar', { r: reto() }) }}</h1>
       <p class="lead">{{ i18n.t('revisarP') }}</p>
+      @if (v.origen && v.origen !== 'openai') { <p class="vmf" role="note">{{ i18n.t('vmfRevisar') }}</p> }
 
       <div class="lados">
         <section class="lado" aria-labelledby="articulo">
@@ -73,7 +74,7 @@ type Pregunta = 'hipotesis' | 'definiciones' | 'fuerza' | 'cuantificadores';
       <section class="bloque" aria-labelledby="propias">
         <h2 id="propias">{{ i18n.t('propiasT', { n: v.propias.length }) }}</h2>
         @if (v.propias.length) {
-          <p class="vm-suave ancho">{{ i18n.t('propiasP') }}</p>
+          <p class="vm-suave ancho">{{ i18n.t(v.origen && v.origen !== 'openai' ? 'propiasPvmf' : 'propiasP') }}</p>
           <div class="decls">
             @for (d of v.propias; track $index) {
               <details class="decl vm-hoja">
@@ -201,6 +202,7 @@ type Pregunta = 'hipotesis' | 'definiciones' | 'fuerza' | 'cuantificadores';
     .etq { font-size: 0.82rem; font-weight: 600; color: var(--vm-suave); margin: 18px 0 4px; }
     .serif { font-family: var(--vm-serif); font-size: 1.02rem; line-height: 1.65; margin: 0; }
     .alcance { white-space: pre-line; }
+    .vmf { background: #e8f0f8; border-left: 4px solid #3b6ea5; padding: 10px 14px; }
     .pdfs { list-style: none; padding: 0; margin: 4px 0; }
     .pdfs a { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; padding: 3px 0; }
     .nota { font-size: 0.82rem; }

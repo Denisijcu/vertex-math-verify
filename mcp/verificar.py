@@ -50,6 +50,8 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=180, help="minutos por reto")
     ap.add_argument("--historial", action="store_true")
     ap.add_argument("--lote", help="varios retos separados por coma, en orden")
+    ap.add_argument("--solo-nanoda", metavar="RETO",
+                    help="repite solo el segundo verificador sobre la última verificación VERIFICADO del reto")
     ap.add_argument("--reintentar-fallidos", action="store_true",
                     help="vuelve a verificar los retos cuyo último veredicto fue FALLO_BUILD, TIMEOUT o ERROR")
     a = ap.parse_args()
@@ -83,13 +85,18 @@ def main() -> int:
         for m in f["manuscritos"]:
             print(f"  - {m['titulo']}\n    {m['pdf']}")
         print(f"\nRetos Lean: {', '.join(f['retos']) or '(sin formalización)'}")
+        if f.get("retos_vmf"):
+            print(f"Retos de vertex-math-formalize: {', '.join(f['retos_vmf'])}")
         if a.verificar:
-            for r in f["retos"]:
+            for r in f["retos"] + f.get("retos_vmf", []):
                 print(f"\n>>> verificando {r} ...")
                 _imprimir(verificador.verificar_reto(r, timeout_min=a.timeout, eco=True))
     if a.reto:
         print(f">>> verificando {a.reto} ...")
         _imprimir(verificador.verificar_reto(a.reto, timeout_min=a.timeout, eco=True))
+    if a.solo_nanoda:
+        print(f">>> segundo verificador (nanoda) para {a.solo_nanoda} ...")
+        _imprimir(verificador.solo_segundo_nucleo(a.solo_nanoda))
     if a.lote:
         resultados = []
         for r in [x.strip() for x in a.lote.split(",") if x.strip()]:

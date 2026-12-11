@@ -59,7 +59,8 @@ import { SemaforoChip } from '../semaforo';
               <span class="cuerpo">
                 <span class="titulo" [innerHTML]="f.titulo | latex"></span>
                 <span class="meta">{{ f.area }} · {{ f.num_manuscritos }} {{ i18n.t(f.num_manuscritos === 1 ? 'manuscrito1' : 'manuscritoN') }}
-                  @if (f.retos.length) { · {{ f.retos.length }} {{ i18n.t(f.retos.length === 1 ? 'reto1' : 'retoN') }} }</span>
+                  @if (f.retos.length) { · {{ f.retos.length }} {{ i18n.t(f.retos.length === 1 ? 'reto1' : 'retoN') }} }
+                  @if (f.retos_vmf?.length) { · <span class="vmf">{{ i18n.t('vmfChipCorto', { b: f.retos_vmf!.length }) }}</span> }</span>
               </span>
               <vm-semaforo [color]="f.semaforo" />
             </a>
@@ -86,6 +87,7 @@ import { SemaforoChip } from '../semaforo';
       .campo-texto { grid-column: 1 / -1; }
       .fila { grid-template-columns: 40px 1fr; }
       .fila vm-semaforo { grid-column: 2; justify-self: start; }
+      .vmf { color: #2c5684; }
     }
   `,
 })

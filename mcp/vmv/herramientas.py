@@ -46,6 +46,7 @@ def ficha(f: dict, estado: dict[str, str] | None = None, corta: bool = True) -> 
         "area": f.get("area", ""),
         "tiene_lean": f["tiene_lean"],
         "retos": f["retos"],
+        "retos_vmf": f.get("retos_vmf", []),   # de una fuente extra (vertex-math-formalize), no de OpenAI
         **_estado_familia(f, estado),
     }
     if corta:
@@ -60,10 +61,17 @@ def ficha(f: dict, estado: dict[str, str] | None = None, corta: bool = True) -> 
 def resumen_repo() -> dict:
     cat = catalogo.cargar()
     r = cat["resumen"]
-    estado = verificador.estado_actual()
+    todo = verificador.estado_actual()
+    # Los retos de OpenAI y los de las fuentes extra se cuentan aparte: los 27 de Inicio son de OpenAI.
+    extra = {n for n, i in cat["retos"].items() if i.get("origen", "openai") != "openai"}
+    estado = {r: v for r, v in todo.items() if r not in extra}
     conteo: dict[str, int] = {}
     for v in estado.values():
         conteo[v] = conteo.get(v, 0) + 1
+    conteo_extra: dict[str, int] = {}
+    for reto, v in todo.items():
+        if reto in extra:
+            conteo_extra[v] = conteo_extra.get(v, 0) + 1
     areas: dict[str, dict] = {}
     for f in cat["familias"]:
         a = areas.setdefault(f.get("area") or "Otras", {"area": f.get("area") or "Otras", "familias": 0, "con_lean": 0})
@@ -74,10 +82,15 @@ def resumen_repo() -> dict:
         "manuscritos_pdf": r["manuscritos"],
         "familias_con_formalizacion_lean": r["familias_con_lean"],
         "retos_lean_totales": r["retos_comparator"],
+        "retos_de_fuentes_extra": r.get("retos_fuentes_extra", 0),
+        "retos_extra_verificados_aqui": sum(1 for reto in todo if reto in extra),
+        "veredicto_actual_por_reto_extra": conteo_extra,
         "retos_verificados_aqui": len(estado),
         "veredicto_actual_por_reto": conteo,
         "areas": sorted(areas.values(), key=lambda a: -a["familias"]),
-        "nota": "Cada reto cuenta una vez, con su última verificación. "
+        "nota": "Cada reto cuenta una vez, con su última verificación. retos_lean_totales son los de "
+                "OpenAI; retos_de_fuentes_extra son enunciados de vertex-math-formalize para familias "
+                "que OpenAI no formalizó. "
                 "PENDIENTE_REVERIFICAR = veredicto de la v0.1 del comparador, que daba falsos "
                 "ENUNCIADO_DISTINTO con `structure`; hay que volver a correrlo.",
     }
@@ -99,7 +112,7 @@ def ver_familia(numero: int) -> dict:
     if f is None:
         return {"error": f"No existe la familia {numero}"}
     out = ficha(f, corta=False)
-    out["detalle_retos"] = [cat["retos"][r] for r in f["retos"]]
+    out["detalle_retos"] = [cat["retos"][r] for r in f["retos"] + f.get("retos_vmf", [])]
     return out
 
 
@@ -107,7 +120,7 @@ def leer_enunciado_lean(reto: str) -> dict:
     cat = catalogo.cargar()
     if reto not in cat["retos"]:
         return {"error": f"No existe el reto {reto}"}
-    return {"reto": reto, **cat["retos"][reto], "enunciado": catalogo.enunciado_lean(reto)}
+    return {"reto": reto, **cat["retos"][reto], "enunciado": catalogo.enunciado_lean(reto, cat["retos"][reto])}
 
 
 def historial_verificaciones(reto: str = "") -> list[dict]:

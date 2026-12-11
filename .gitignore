@@ -25,3 +25,10 @@ resultados/revisiones.json
 resultados/catalogo.json
 # Copia vieja de la guía (la guía viva está en Claude Docs)
 Guía de Vertex Math Verify Studio.md
+
+# Renders de Manim
+video/media/
+
+# Fuentes extra locales (rutas de esta PC) y archivos pendientes de borrar
+fuentes_extra.json
+_to_delete/

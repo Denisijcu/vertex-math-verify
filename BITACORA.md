@@ -318,3 +318,154 @@ cuidados de memoria y LM Studio al día.
   e `instalar.bat` buscan Python en `VMV_PYTHON`, luego `D:\python312` y luego `py -3.12`.
 - `.gitignore`: además, `resultados/catalogo.json` (se regenera y lleva textos de OpenAI) y la copia
   vieja de la guía. Sin secretos en el código (revisado con grep).
+
+**Video Manim (11:35).** `video/math_verify.py`, escenas `MathVerifyPromoES` y `MathVerifyPromoEN` (~60 s
+cada una): el gancho ("review: status: unchecked" / ¿Quién revisa a la IA?), la constante de Catalan
+(las sumas parciales saltando hacia G = 0.9159655…), el enunciado Lean de OpenAI, los cuatro sellos
+encendiéndose, los resultados (23 retos, 9 familias, 1.347.810 declaraciones, 0 errores), la parte
+honesta con las herramientas para matemáticos, y el cierre. Sin LaTeX (solo Text con Unicode).
+No se pudo renderizar en el entorno de Claude (Manim necesita pango, no instalable allí) ni escribir en
+F:\vertex-videos (acceso denegado): se comprobó con una ejecución simulada (52 animaciones por idioma,
+sin errores de Python). Lo renderiza Denis con su venv. `video/media/` excluido del repo.
+
+**Libro (12:20).** Dos ediciones con la maquinaria del libro de GovSec (copiada con robocopy, sin
+manuscritos), en `libro\` (excluida del repo):
+- English (principal): *Who Checks the AI? — Auditing OpenAI's AI-Written Mathematics with Lean on a
+  Home PC*. Interior 6x9 de 89 páginas, EPUB, portada paperback (lomo 0,200 in) y eBook, `kdp-listing.md`.
+- Spanish: *¿Quién revisa a la IA? — Auditar en tu PC, con Lean, las matemáticas que escribió la IA de
+  OpenAI*. 90 páginas, EPUB, portadas, `kdp-ficha.md`.
+- Dedicado a la madre de Denis. Diez capítulos, cada uno con "What to take away" / "Lo que te llevas de
+  aquí"; apéndices A (los 23 retos), B (repítelo tú), C (glosario) y D (código del verificador, generado
+  con `gen_apendice_c.py` desde `mcp\`). Narra Denis; los errores de Claude van con su nombre.
+- Portada nueva (`portada\build_art.py`): 425 celdas, una por reto, 23 en cian; los cuatro sellos (el
+  segundo núcleo en ámbar) y la serie de Catalan.
+- Sin glifos faltantes ni líneas desbordadas. `⦃` no está en DejaVu Sans Mono: en el apéndice D del PDF se
+  imprime `⦃`, que para `re` es lo mismo. En el EPUB la fórmula de Catalan va en texto plano.
+- Correcciones antes de compilar: quité "los primeros fuera de OpenAI" (no lo sabemos), "sin más fallos de
+  memoria tras el archivo de paginación" (OrdinaryElliott dio bad_alloc después) y "100 GB libres" (no medido).
+- Los `cap-*.md` viejos de la carpeta English quedaron en `libro\_to_delete\` (el bridge no borra).
+- Orden de cierre: bitácora ✓ → video (Manim escrito, falta render; guion de Clipchamp ✓) → libro
+  (compilado, falta revisión de Denis y publicar en KDP).
+
+**KDP (2 dic, 21:40).** Edición inglesa *Who Checks the AI?* enviada: eBook 9,99 USD (KDP Select) y
+paperback 14,99 USD, los dos "In review". La española no se pudo crear: KDP marca el límite semanal de
+títulos nuevos, que se reinicia el domingo a las 00:00 UTC (sábado 7:00 PM en Miami). Pendiente para
+entonces: eBook en español y después, desde su ficha, "+ Create paperback" (90 páginas).
+
+## Día 5 — 4 de diciembre de 2026
+
+**Versión 0.5.0: fuentes extra (vertex-math-formalize).** Denis pidió probar en esta app los retos del proyecto aparte
+`E:\vertex-math-formalize` sin mezclar los proyectos. Cambios:
+- `config.py`: `fuentes_extra()` lee `VMV_FUENTES_EXTRA` o `fuentes_extra.json` en la raíz (gitignored, son rutas de esta
+  PC) y solo acepta carpetas con `ComparatorChallenges/`. `lean_dir_de(info)` dice en qué proyecto Lean vive un reto.
+- `catalogo.py`: los retos de una fuente extra llevan `origen`, `lean_dir` y `familia_vmf`, y van a `retos_vmf` de su
+  familia. `tiene_lean` y `retos_comparator` (425) siguen siendo solo de OpenAI. Si un nombre choca con uno de OpenAI,
+  se descarta y se anota. El catálogo se reconstruye si cambian las fuentes o sus `.json`.
+- `verificador.py`: `lake build`, axiomas, enunciado y lean4export corren con `cwd` = el proyecto del reto. Los
+  archivos de chequeo, logs y exportaciones siguen en `resultados/` de esta app: en la fuente extra solo escribe
+  `lake`, en su propio `.lake`. El resultado guarda `origen`.
+- `revision.py`: inventario, revisiones (con `origen` y `commit_origen`), prioridades e informe reproducible con
+  instrucciones propias para la fuente extra (no habla de openai/math ni del Scope de OpenAI).
+- `herramientas.py`, `app.py`, `verificar.py`: `retos_vmf` en la ficha, en las revisiones y en `--familia --verificar`.
+  `resumen_repo` añade `retos_de_fuentes_extra`.
+- Interfaz: en la ficha, aviso azul "OpenAI no formalizó esta familia…" y etiqueta "Vertex Math Formalize" en cada reto;
+  en "Revisar el enunciado", aviso y texto de definiciones propias que no dice "las escribió OpenAI".
+- Probado en el entorno de Claude con un clon de openai/math y la carpeta de vertex-math-formalize: 425 retos de
+  OpenAI + 5 extra, sin choques; familias 029/164/201/239 con sus retos, la 005 igual que antes; sin errores de consola.
+  Capturas revisadas (ficha 029 y revisión de ArtinNecessity). Lean no se pudo correr allí: lo prueba Denis.
+- Despliegue: `dist` viejo movido a `_to_delete\dist-0.4.0` (el bridge no borra), `.gitignore` con
+  `fuentes_extra.json` y `_to_delete/`. README (EN/ES) con la sección de fuentes extra.
+
+**Verificaciones nocturnas de Denis (2–3 dic), apuntadas el 4 dic.** Cuatro retos más de OpenAI, todos `VERIFICADO` con
+los cuatro sellos:
+- `DeligneDrinfeld` (familia 008): nanoda ok, 63.913 declaraciones.
+- `BogomolovPopInjectivity` (009): nanoda ok, 46.652.
+- `OstmannComplete` (013): nanoda ok, 100.759.
+- `OstmannPrimes` (013): nanoda ok, 148.846.
+Total: **27 retos de OpenAI**, todos con los cuatro sellos; **12 familias completas** (las 9 de antes más 008, 009 y 013);
+**1.707.980 declaraciones** revisadas por nanoda, sin errores.
+**Prueba de regresión de la 0.5.0:** `AbhyankarSathaye` otra vez `VERIFICADO`, nanoda 13.555 declaraciones, igual que el
+1 de diciembre.
+**Pendiente detectado:** el contador "retos verificados aquí" de Inicio cuenta todo el historial; cuando se verifiquen
+retos de vertex-math-formalize se mezclarían con los de OpenAI. Hay que contar aparte (va con el cambio de etiquetas).
+**Prueba 2 de la 0.5.0 (10:09): `ArtinNecessity`, primer reto de vertex-math-formalize.** `VERIFICADO` con los cuatro
+sellos: compila en `E:\vertex-math-formalize\lean`; axiomas `propext, Classical.choice, Quot.sound`; **enunciado:
+coincide** (el comparador puso el reto en `VMVChallenge` y comparó `Admissible` y el teorema con los de `Necessity.lean`);
+nanoda ok, 9263 declaraciones, 31,4 MB. Es la primera vez que este verificador revisa un reto que no es de OpenAI.
+
+**0.5.1: etiquetas y contadores separados.** La etiqueta gris pasa a "Sin Lean de OpenAI" / "No Lean from OpenAI"; al
+lado, una etiqueta azul "Vertex Math Formalize: N de M verificados". En Explorar, "N retos de Vertex Math Formalize" en la
+fila. El contador de Inicio (`retos_verificados_aqui`) y el historial que ve el agente cuentan solo retos de OpenAI; los
+de vertex-math-formalize van en campos aparte (`retos_extra_verificados_aqui`, `retos_vertex_math_formalize`).
+- Error de la ficha encontrado antes de que lo viera Denis: solo cargaba el estado de `f.retos`, así que la tarjeta de un
+  reto de formalize no habría mostrado su resultado después de verificarlo. Ahora carga `retos` + `retos_vmf`.
+- Error mío en la prueba: en `resumen_repo` usé `r` como variable del bucle y pisé el resumen (500 en /api/resumen). Lo vi
+  en la prueba local y lo corregí antes de subirlo.
+- Probado en el entorno de Claude con un historial de prueba (Catalan + ArtinNecessity): Inicio cuenta 1 de OpenAI y 1
+  aparte; ficha 029 con la etiqueta "1 de 2 verificados"; sin errores de consola.
+**Prueba 3 y comprobación visual de la 0.5.1 (10:14).** `ArtinPrimitiveRoots` → `CON_SORRY` ("Tiene huecos (sorry)"):
+compila, y en los axiomas aparece `sorryAx`; los sellos 3 y 4 no se corren, como debe ser. En la app, tras reiniciar:
+ficha 029 con "Sin Lean de OpenAI" + "Vertex Math Formalize: 1 de 2 verificados", `ArtinNecessity` con los cuatro sellos
+(nanoda 9263) y `ArtinPrimitiveRoots` en rojo en el sello 2. Las tres pruebas de la 0.5.0/0.5.1 pasan.
+- Texto de la tarjeta de sellos (10:15): decía "Solo es verde si pasa las tres preguntas", de antes de nanoda. Ahora: "Solo
+  es verde si pasa las tres preguntas de Lean y el segundo núcleo (nanoda) no la rechaza" (fiel a la regla: un fallo de
+  herramientas no pone rojo, solo un rechazo). También las ayudas del semáforo verde y rojo hablan de sellos. ES y EN.
+- Pendiente (4 dic, 15:04, acordado con Denis): en la ficha, para veredictos `CON_SORRY`, pintar el sello 3 en verde
+  cuando `enunciado_coincide` es verdadero (hoy se queda gris porque la ficha corta en el primer sello que falla).
+
+## Día 6 — 9 de diciembre de 2026 (confirmado el 11)
+
+**Problema: `PattersonFirstMoment` salió con 3 sellos y nanoda no corrió.** Verificación nocturna del 8 al 9 de diciembre,
+con `--timeout 240`:
+- 1.ª corrida (20:38 → 00:39): `FALLO_BUILD`. Lean salió con código 1 compilando
+  `OAI.NumberTheory.CubicMoment.Estimates.PublishedAngularHecke`. En la 2.ª corrida ese módulo compiló, así que
+  probablemente fue un fallo pasajero (memoria).
+- 2.ª corrida (01:14:39 → 05:14:39): `VERIFICADO` en Lean (compila; axiomas `propext, Classical.choice, Quot.sound`; los 3
+  enunciados coinciden), pero `"segundo_nucleo": {"estado": "error", "detalle": "se acabó el tiempo"}`.
+- Causa: el paso 4 llamaba `_segundo_nucleo(info, log, restante())`, o sea, nanoda solo tenía **lo que le sobraba al
+  build**. El build se comió casi las 4 horas y a `lean4export` le quedaron unos 3 minutos. Terminó exactamente a los
+  240 minutos, sin llegar a nanoda.
+- Bug extra: al acabarse el tiempo, `subprocess.run(..., timeout=)` mataba `lake` pero no a su hijo `lean4export`. El
+  `.ndjson` se quedó abierto, el `finally` no lo pudo borrar y quedó un `PattersonFirstMoment.ndjson` a medias de 694 MB
+  en `resultados\checks\` (lo borró Denis a mano).
+
+**Arreglo (aplicado por Claude el 9 dic; la versión sigue en 0.5.1):**
+- `config.py`: `NANODA_TIMEOUT_MIN` (por defecto 120, variable de entorno `VMV_NANODA_TIMEOUT_MIN`). nanoda tiene ahora
+  su propio tiempo, aparte del build.
+- `verificador.py`:
+  - el paso 4 usa `config.NANODA_TIMEOUT_MIN * 60` en vez de `restante()`;
+  - `lean4export` corre con `Popen` y, si se acaba el tiempo, `_matar_arbol()` mata `lake` y todo lo que lanzó
+    (`taskkill /T /F` en Windows), para que no queden huérfanos;
+  - nueva `solo_segundo_nucleo(reto)`: toma la última verificación `VERIFICADO` del reto, repite solo lean4export +
+    nanoda (Lean ya compilado en `.lake`) y reemplaza esa misma entrada del historial (mismo `id`, sin duplicar).
+- `verificar.py`: nueva opción `--solo-nanoda RETO`.
+- Comprobado por Denis: una sola línea `NANODA_TIMEOUT_MIN` en `config.py` y `py_compile` sin errores en los 3 archivos.
+
+**Resultado: `PattersonFirstMoment` con los cuatro sellos.** `verificar.py --solo-nanoda PattersonFirstMoment` (9 dic,
+11:26), corriendo a la vez que el build de `TotientAsymptotic`:
+- `lean4export`: exportación completa de **1.154,3 MB** (la de la noche la cortaron en 694 MB, ~60 %).
+- nanoda: `Checked 108517 declarations with no typechecker errors`, código 0 → `"estado": "ok"`, **108.517
+  declaraciones**. Es el reto más grande revisado hasta ahora.
+- nanoda también imprimió `1 pretty printer errors: ["Unable to print axioms"]`: es el impresor, que no pudo *mostrar*
+  los axiomas. No afecta la revisión de tipos (los axiomas ya los comprobó Lean).
+- Entrada `PattersonFirstMoment-20261209-011439` en `verificaciones.json`: `VERIFICADO` + `2º núcleo (nanoda): ok
+  108517 declaraciones, 1154.3 MB`.
+
+**Notas:**
+- Las líneas `warning: <paquete>: repository ... has local changes` que salen al principio de `lake build` y de
+  `lake env lean4export` son normales y no afectan la verificación.
+- En la consola, `2Âº nÃºcleo` es un problema de codificación: Python escribe UTF-8 y PowerShell lo lee como
+  Windows-1252. Se arregla con `[Console]::OutputEncoding = [Text.Encoding]::UTF8` (o poniéndolo en `$PROFILE`).
+- Pendiente: el resultado de `TotientAsymptotic` (arrancó el 9 dic a las 10:35) no está apuntado aquí.
+
+**Verificación nocturna del 10 al 11 dic: `EgyptianFractions` (familia 025, "Short Egyptian fractions").** `VERIFICADO`
+con los cuatro sellos, revisado el 11 dic a las 3:11 a. m. (captura de la ficha en la app, enviada por Denis):
+- 9 teoremas `OAI.Problem337.*` (`egyptian_length_is_minimum`, `main_double_log_order`,
+  `one_expansions_finite_and_bounded`, `counting_double_log_order`, `exact_marker_padding`, `every_exact_marker_occurs`,
+  `quantitative_marked_length`, `missing_denominator_semantics`, `prescribed_denominator_corollary`).
+- Axiomas: `propext, Classical.choice, Quot.sound`.
+- nanoda: ok, **50.816 declaraciones**, sin errores.
+- Es la primera corrida nocturna completa con el arreglo de nanoda (`NANODA_TIMEOUT_MIN`): el segundo núcleo corrió en
+  la misma corrida, sin tener que usar `--solo-nanoda`.
+- La familia 025 queda "Verificado en parte": falta `ShortEgyptianFractions` (todavía sin verificar). Revisión humana:
+  ninguna todavía.

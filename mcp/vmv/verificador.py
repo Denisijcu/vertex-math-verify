@@ -118,8 +118,10 @@ def _resumir(line: str) -> str:
     return line
 
 
-def _run(cmd: list[str], log: Path, timeout_s: int, eco: bool) -> tuple[int | None, str]:
-    """Corre un comando en lean/, escribe el log y devuelve (código, salida).
+def _run(cmd: list[str], log: Path, timeout_s: int, eco: bool,
+         cwd: Path | None = None) -> tuple[int | None, str]:
+    """Corre un comando en el proyecto Lean del reto (por defecto, lean/ de openai-math), escribe el
+    log y devuelve (código, salida).
 
     Código None significa timeout. En timeout se mata el árbol completo (lake lanza lean).
     """
@@ -129,7 +131,7 @@ def _run(cmd: list[str], log: Path, timeout_s: int, eco: bool) -> tuple[int | No
     else:
         kwargs["start_new_session"] = True
     proc = subprocess.Popen(
-        cmd, cwd=config.LEAN_DIR, env=config.lean_env(),
+        cmd, cwd=cwd or config.LEAN_DIR, env=config.lean_env(),
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, encoding="utf-8", errors="replace", **kwargs,
     )
@@ -175,7 +177,7 @@ def _archivo_axiomas(info: dict, nonce: str) -> str:
 
 
 def _archivo_enunciado(info: dict, nonce: str) -> str:
-    texto = catalogo.enunciado_lean(info["reto"])
+    texto = catalogo.enunciado_lean(info["reto"], info)
     imports = _IMPORT_RE.findall(texto)
     cuerpo = _IMPORT_RE.sub("", texto)
     faltan = max(0, len(_SCOPE_OPEN_RE.findall(cuerpo)) - len(_SCOPE_END_RE.findall(cuerpo)))
@@ -197,10 +199,12 @@ def verificar_reto(reto: str, timeout_min: int = 120, eco: bool = False) -> dict
     if info is None:
         raise KeyError(f"No existe el reto {reto}")
     lake = config.find_lake()
+    lean_dir = config.lean_dir_de(info)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     log = config.LOGS_DIR / f"{reto}-{stamp}.log"
     res = {
         "id": f"{reto}-{stamp}", "reto": reto, "version": __version__, "inicio": datetime.now().isoformat(timespec="seconds"),
+        "origen": info.get("origen", "openai"),
         "modulo_solucion": info["modulo_solucion"], "teoremas": info["teoremas"],
         "axiomas_permitidos": info["axiomas_permitidos"], "log": str(log),
         "build_ok": None, "axiomas": {}, "enunciado_coincide": {}, "veredicto": None,
@@ -218,7 +222,7 @@ def verificar_reto(reto: str, timeout_min: int = 120, eco: bool = False) -> dict
         # y se reintenta lo que faltó.
         intentos = 0
         while True:
-            code, out = _run([lake, "build", info["modulo_solucion"]], log, restante(), eco)
+            code, out = _run([lake, "build", info["modulo_solucion"]], log, restante(), eco, lean_dir)
             transitorio = code not in (0, None) and any(t in out for t in _TRANSITORIO)
             if not transitorio or intentos >= MAX_REINTENTOS:
                 break
@@ -237,7 +241,7 @@ def verificar_reto(reto: str, timeout_min: int = 120, eco: bool = False) -> dict
         # 2. axiomas
         ax_file = config.CHECKS_DIR / f"{reto}_axiomas.lean"
         ax_file.write_text(_archivo_axiomas(info, nonce), encoding="utf-8")
-        code, out = _run([lake, "env", "lean", str(ax_file)], log, restante(), eco)
+        code, out = _run([lake, "env", "lean", str(ax_file)], log, restante(), eco, lean_dir)
         if code is None:
             res["veredicto"] = "TIMEOUT"
             return res
@@ -249,7 +253,7 @@ def verificar_reto(reto: str, timeout_min: int = 120, eco: bool = False) -> dict
         # 3. enunciado
         en_file = config.CHECKS_DIR / f"{reto}_enunciado.lean"
         en_file.write_text(_archivo_enunciado(info, nonce), encoding="utf-8")
-        code, out = _run([lake, "env", "lean", str(en_file)], log, restante(), eco)
+        code, out = _run([lake, "env", "lean", str(en_file)], log, restante(), eco, lean_dir)
         for thm, ok in marcas["match"].findall(out or ""):
             if thm in res["enunciado_coincide"]:
                 raise RuntimeError(f"marcador de enunciado repetido para {thm}: posible suplantación")
@@ -264,7 +268,7 @@ def verificar_reto(reto: str, timeout_min: int = 120, eco: bool = False) -> dict
 
         # 4. segundo verificador: solo si Lean ya dijo que todo está bien
         if res["veredicto"] == "VERIFICADO":
-            res["segundo_nucleo"] = _segundo_nucleo(info, log, restante())
+            res["segundo_nucleo"] = _segundo_nucleo(info, log, config.NANODA_TIMEOUT_MIN * 60)
             if res["segundo_nucleo"]["estado"] == "rechaza":
                 res["veredicto"] = "RECHAZADO_SEGUNDO_NUCLEO"
         return res
@@ -284,6 +288,34 @@ _MARCA_NUCLEO = "=== VMV: segundo verificador (nanoda)"
 _MARCA_NUCLEO_FIN = "=== VMV: segundo verificador terminado"
 
 
+def _matar_arbol(proc: subprocess.Popen) -> None:
+    """Mata lake y todo lo que lanzó (lean4export), para que no quede un hijo huérfano."""
+    import os
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+    else:
+        proc.kill()
+    proc.wait()
+
+
+def solo_segundo_nucleo(reto: str, timeout_min: int | None = None) -> dict:
+    """Repite solo nanoda sobre la última verificación VERIFICADO del reto (Lean ya compilado)."""
+    previos = [h for h in _cargar_historial() if h["reto"] == reto and h.get("veredicto") == "VERIFICADO"]
+    if not previos:
+        raise ValueError(f"{reto} no tiene ninguna verificación VERIFICADO: corre primero --reto {reto}")
+    res = dict(previos[-1])
+    info = catalogo.cargar()["retos"][reto]
+    log = Path(res["log"])
+    with open(log, "a", encoding="utf-8") as fh:
+        fh.write(f"\n=== VMV: repitiendo solo el segundo verificador ({datetime.now().isoformat(timespec='seconds')})\n")
+    res["segundo_nucleo"] = _segundo_nucleo(info, log, (timeout_min or config.NANODA_TIMEOUT_MIN) * 60)
+    if res["segundo_nucleo"]["estado"] == "rechaza":
+        res["veredicto"] = "RECHAZADO_SEGUNDO_NUCLEO"
+    res["explicacion"] = VEREDICTOS.get(res["veredicto"])
+    _guardar_resultado(res)  # mismo id: reemplaza la entrada, no la duplica
+    return res
+
+
 def _segundo_nucleo(info: dict, log: Path, timeout_s: int) -> dict:
     """Exporta el teorema (y lo que usa) con lean4export y lo revisa con nanoda.
 
@@ -301,8 +333,13 @@ def _segundo_nucleo(info: dict, log: Path, timeout_s: int) -> dict:
     try:
         cmd = [config.find_lake(), "env", str(config.LEAN4EXPORT), info["modulo_solucion"], "--", *info["teoremas"]]
         with open(export, "wb") as out, open(log, "a", encoding="utf-8") as err:
-            code = subprocess.run(cmd, cwd=config.LEAN_DIR, env=config.lean_env(), stdout=out,
-                                  stderr=err, timeout=timeout_s).returncode
+            proc = subprocess.Popen(cmd, cwd=config.lean_dir_de(info), env=config.lean_env(),
+                                    stdout=out, stderr=err)
+            try:
+                code = proc.wait(timeout=timeout_s)
+            except subprocess.TimeoutExpired:
+                _matar_arbol(proc)
+                raise
         if code != 0:
             return {"estado": "error", "nucleo": "nanoda", "detalle": f"lean4export terminó con código {code}"}
         datos = export.read_bytes()

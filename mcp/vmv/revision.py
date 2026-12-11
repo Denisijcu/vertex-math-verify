@@ -16,6 +16,7 @@ import json
 import re
 import threading
 from datetime import datetime
+from pathlib import Path
 
 from . import __version__, catalogo, config, verificador
 
@@ -113,7 +114,7 @@ def inventario(reto: str) -> dict:
     info = cat["retos"].get(reto)
     if info is None:
         return {"error": f"No existe el reto {reto}"}
-    texto = catalogo.enunciado_lean(reto)
+    texto = catalogo.enunciado_lean(reto, info)
     decls = _bloques(texto)
     principales = set(info["teoremas"])
     for d in decls:
@@ -150,6 +151,7 @@ def inventario(reto: str) -> dict:
     axiomas = [d for d in decls if d["tipo"] == "axioma"]
     return {
         "reto": reto,
+        "origen": info.get("origen", "openai"),
         "familia": _familia_de(cat, reto),
         "teoremas": info["teoremas"],
         "imports": re.findall(r"^\s*import\s+(\S+)", texto, re.M),
@@ -164,7 +166,7 @@ def inventario(reto: str) -> dict:
 
 def _familia_de(cat: dict, reto: str) -> dict | None:
     for f in cat["familias"]:
-        if reto in f["retos"]:
+        if reto in f["retos"] or reto in f.get("retos_vmf", []):
             return {"familia": f["familia"], "titulo": f["titulo"], "area": f.get("area", ""),
                     "resumen": f["resumen"], "manuscritos": f["manuscritos"]}
     return None
@@ -173,8 +175,8 @@ def _familia_de(cat: dict, reto: str) -> dict | None:
 def alcance(cat: dict, reto: str) -> str:
     """La sección "Scope" de lean/docs/NNN.md: lo que OpenAI dice que formalizó, en sus palabras."""
     fam = _familia_de(cat, reto)
-    if not fam:
-        return ""
+    if not fam or cat["retos"].get(reto, {}).get("origen", "openai") != "openai":
+        return ""   # el Scope es de OpenAI; los retos de una fuente extra no lo tienen
     doc = config.DOCS_DIR / f"{fam['familia']}.md"
     if not doc.exists():
         return ""
@@ -193,9 +195,9 @@ def revisiones(reto: str = "") -> list[dict]:
     return [r for r in _cargar() if not reto or r["reto"] == reto]
 
 
-def commit_repo() -> str:
-    """Commit del clon de openai/math, leído de .git sin llamar a git."""
-    git = config.REPO / ".git"
+def commit_repo(repo: Path | None = None) -> str:
+    """Commit de un repo (por defecto el clon de openai/math), leído de .git sin llamar a git."""
+    git = (repo or config.REPO) / ".git"
     try:
         head = (git / "HEAD").read_text(encoding="utf-8").strip()
         if not head.startswith("ref:"):
@@ -238,6 +240,9 @@ def guardar_revision(datos: dict) -> dict:
         "idioma": "en" if datos.get("idioma") == "en" else "es",
         "fecha": datetime.now().isoformat(timespec="seconds"),
         "commit_openai_math": commit_repo(),
+        "origen": cat["retos"][reto].get("origen", "openai"),
+        "commit_origen": commit_repo(config.lean_dir_de(cat["retos"][reto]).parent)
+        if cat["retos"][reto].get("origen", "openai") != "openai" else "",
         "version_vmv": __version__,
         "veredicto_maquina": verificador.estado_actual().get(reto, "SIN_VERIFICAR"),
     }
@@ -269,6 +274,10 @@ _TXT = {
         "humano": "Revisiones humanas", "ninguna": "Ninguna todavía.",
         "nota": "Una prueba aceptada por Lean es correcta para el enunciado formal. Si ese enunciado dice lo que promete el artículo lo decide una persona.",
         "alcance": "Lo que OpenAI dice que formalizó", "props": "Definiciones propias del reto",
+        "extra": "Este reto no lo publicó OpenAI: lo escribió {o} para una familia que OpenAI no formalizó. Su enunciado necesita, más todavía, la revisión de un matemático.",
+        "pasos_extra": "Con Lean 4 (elan) instalado, desde la carpeta `lean` de {o} (misma versión de Lean y Mathlib que openai/math):",
+        "ax_extra": "Comprobar los axiomas (crea este archivo dentro de `lean/` y ejecútalo con `lake env lean Axiomas.lean`):",
+        "config_extra": "El archivo de configuración del reto, en el mismo formato que los de OpenAI:",
     },
     "en": {
         "titulo": "Reproducible report", "familia": "Family", "maquina": "What the machines checked",
@@ -282,6 +291,10 @@ _TXT = {
         "humano": "Human reviews", "ninguna": "None yet.",
         "nota": "A proof accepted by Lean is correct for the formal statement. Whether that statement says what the paper promises is for a person to decide.",
         "alcance": "What OpenAI says it formalized", "props": "Custom definitions in the challenge",
+        "extra": "OpenAI did not publish this challenge: {o} wrote it for a family OpenAI did not formalize. Its statement needs a mathematician's review all the more.",
+        "pasos_extra": "With Lean 4 (elan) installed, from the `lean` folder of {o} (same Lean and Mathlib versions as openai/math):",
+        "ax_extra": "Check the axioms (create this file inside `lean/` and run it with `lake env lean Axioms.lean`):",
+        "config_extra": "The challenge's configuration file, in the same format as OpenAI's:",
     },
 }
 
@@ -316,25 +329,46 @@ def informe(reto: str, idioma: str = "es") -> str:
               f"- {t['nucleo']}: {sn_txt}", ""]
     else:
         L += [t["sin"], ""]
-    L += [f"## {t['versiones']}", "",
-          f"- openai/math: `{commit}`", f"- Lean: `{toolchain}`",
-          f"- vertex-math-verify: `{__version__}`",
-          f"- {'Módulo de la solución' if idioma != 'en' else 'Solution module'}: `{info['modulo_solucion']}`",
-          f"- {'Teoremas' if idioma != 'en' else 'Theorems'}: {', '.join(f'`{x}`' for x in info['teoremas'])}", ""]
-    if inv.get("alcance_openai"):
-        L += [f"## {t['alcance']}", "", inv["alcance_openai"], ""]
-    if inv.get("propias"):
-        L += [f"## {t['props']}", ""] + [f"- `{d['nombre'] or d['palabra']}` ({d['palabra']})" for d in inv["propias"]] + [""]
-    L += [f"## {t['repetir']}", "", t["pasos"], "", "```bash",
-          "git clone -c core.autocrlf=false https://github.com/openai/math openai-math",
-          "cd openai-math", f"git checkout {commit}", "cd lean",
-          "lake update", "lake exe cache get", f"lake build {info['modulo_solucion']}", "```", "",
-          t["ax"], "", "```lean", f"import {info['modulo_solucion']}", ""]
-    L += [f"#print axioms {x}" for x in info["teoremas"]] + ["```", "",
-          t["oficial"], "",
-          f"- `lean/ComparatorChallenges/{reto}.json`",
-          "- https://github.com/leanprover/comparator", "",
-          f"## {t['humano']}", ""]
+    origen = info.get("origen", "openai")
+    if origen != "openai":
+        lean_dir = config.lean_dir_de(info)
+        toolchain = (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip() \
+            if (lean_dir / "lean-toolchain").exists() else toolchain
+        commit_o = commit_repo(lean_dir.parent) or ("(sin git)" if idioma != "en" else "(no git)")
+        L[L.index(f"_{t['nota']}_")] = f"_{t['nota']}_\n\n**{t['extra'].format(o=origen)}**"
+        L += [f"## {t['versiones']}", "",
+              f"- {origen}: `{commit_o}`", f"- Lean: `{toolchain}`",
+              f"- vertex-math-verify: `{__version__}`",
+              f"- {'Módulo de la solución' if idioma != 'en' else 'Solution module'}: `{info['modulo_solucion']}`",
+              f"- {'Teoremas' if idioma != 'en' else 'Theorems'}: {', '.join(f'`{x}`' for x in info['teoremas'])}", ""]
+        if inv.get("propias"):
+            L += [f"## {t['props']}", ""] + [f"- `{d['nombre'] or d['palabra']}` ({d['palabra']})" for d in inv["propias"]] + [""]
+        L += [f"## {t['repetir']}", "", t["pasos_extra"].format(o=origen), "", "```bash",
+              "lake update", "lake exe cache get", f"lake build {info['modulo_solucion']}", "```", "",
+              t["ax_extra"], "", "```lean", f"import {info['modulo_solucion']}", ""]
+        L += [f"#print axioms {x}" for x in info["teoremas"]] + ["```", "",
+              t["config_extra"], "", f"- `lean/ComparatorChallenges/{reto}.json`", "",
+              f"## {t['humano']}", ""]
+    else:
+        L += [f"## {t['versiones']}", "",
+              f"- openai/math: `{commit}`", f"- Lean: `{toolchain}`",
+              f"- vertex-math-verify: `{__version__}`",
+              f"- {'Módulo de la solución' if idioma != 'en' else 'Solution module'}: `{info['modulo_solucion']}`",
+              f"- {'Teoremas' if idioma != 'en' else 'Theorems'}: {', '.join(f'`{x}`' for x in info['teoremas'])}", ""]
+        if inv.get("alcance_openai"):
+            L += [f"## {t['alcance']}", "", inv["alcance_openai"], ""]
+        if inv.get("propias"):
+            L += [f"## {t['props']}", ""] + [f"- `{d['nombre'] or d['palabra']}` ({d['palabra']})" for d in inv["propias"]] + [""]
+        L += [f"## {t['repetir']}", "", t["pasos"], "", "```bash",
+              "git clone -c core.autocrlf=false https://github.com/openai/math openai-math",
+              "cd openai-math", f"git checkout {commit}", "cd lean",
+              "lake update", "lake exe cache get", f"lake build {info['modulo_solucion']}", "```", "",
+              t["ax"], "", "```lean", f"import {info['modulo_solucion']}", ""]
+        L += [f"#print axioms {x}" for x in info["teoremas"]] + ["```", "",
+              t["oficial"], "",
+              f"- `lean/ComparatorChallenges/{reto}.json`",
+              "- https://github.com/leanprover/comparator", "",
+              f"## {t['humano']}", ""]
     rs = revisiones(reto)
     if not rs:
         L += [t["ninguna"], ""]
@@ -360,9 +394,9 @@ def prioridades(limite: int = 200) -> list[dict]:
     revs = _cargar()
     out = []
     for f in cat["familias"]:
-        for reto in f["retos"]:
+        for reto in f["retos"] + f.get("retos_vmf", []):
             try:
-                decls = _bloques(catalogo.enunciado_lean(reto))
+                decls = _bloques(catalogo.enunciado_lean(reto, cat["retos"][reto]))
             except OSError:
                 continue
             principales = set(cat["retos"][reto]["teoremas"])
@@ -372,7 +406,8 @@ def prioridades(limite: int = 200) -> list[dict]:
             famoso = bool(_FAMOSOS.search(f["titulo"] + " " + f["resumen"]))
             puntos = (100 if maquina == "VERIFICADO" else 0) + min(propias, 40) + (15 if famoso else 0) \
                 - (200 if n_rev else 0)
-            out.append({"reto": reto, "familia": f["familia"], "titulo": f["titulo"], "area": f.get("area", ""),
+            out.append({"reto": reto, "origen": cat["retos"][reto].get("origen", "openai"),
+                        "familia": f["familia"], "titulo": f["titulo"], "area": f.get("area", ""),
                         "maquina": maquina, "definiciones_propias": propias, "famoso": famoso,
                         "revisiones": n_rev, "puntos": puntos})
     out.sort(key=lambda x: (-x["puntos"], x["familia"], x["reto"]))

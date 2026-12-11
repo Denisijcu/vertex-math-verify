@@ -7,6 +7,10 @@ Todo se puede sobrescribir con variables de entorno:
   VMV_LEAN4EXPORT  ruta a lean4export.exe (por defecto: VMV_ROOT/tools/lean4export/.lake/build/bin)
   VMV_NANODA_CMD   comando del segundo verificador como lista JSON (por defecto: nanoda en
                    WSL Ubuntu-24.04, que lee la exportación por stdin)
+  VMV_FUENTES_EXTRA  otros proyectos Lean con retos en el formato de OpenAI
+                   (ComparatorChallenges/*.json), separados por ";" en Windows. Si no está, se lee
+                   fuentes_extra.json en la raíz: {"fuentes": ["E:\\vertex-math-formalize\\lean"]}.
+                   Se leen sin escribir en ellos (lake sí guarda su compilación en su propio .lake).
 """
 from __future__ import annotations
 
@@ -37,6 +41,27 @@ NANODA_CMD: list[str] = json.loads(os.environ["VMV_NANODA_CMD"]) if os.environ.g
     "wsl", "-d", "Ubuntu-24.04", "--",
     "/home/sandbox/nanoda/target/release/nanoda_bin", "/home/sandbox/nanoda_stdin.json",
 ]
+
+# Tiempo propio del segundo verificador, aparte del build (minutos).
+NANODA_TIMEOUT_MIN = int(os.environ.get("VMV_NANODA_TIMEOUT_MIN", "120"))
+
+FUENTES_FILE = ROOT / "fuentes_extra.json"
+
+
+def fuentes_extra() -> list[Path]:
+    """Proyectos Lean extra (p. ej. vertex-math-formalize). Solo los que existen."""
+    if os.environ.get("VMV_FUENTES_EXTRA"):
+        rutas = [r for r in os.environ["VMV_FUENTES_EXTRA"].split(os.pathsep) if r.strip()]
+    elif FUENTES_FILE.exists():
+        rutas = json.loads(FUENTES_FILE.read_text(encoding="utf-8")).get("fuentes", [])
+    else:
+        rutas = []
+    return [Path(r) for r in rutas if (Path(r) / "ComparatorChallenges").is_dir()]
+
+
+def lean_dir_de(info: dict) -> Path:
+    """Proyecto Lean donde vive un reto: el de OpenAI o una fuente extra."""
+    return Path(info["lean_dir"]) if info.get("lean_dir") else LEAN_DIR
 
 
 def ensure_dirs() -> None:

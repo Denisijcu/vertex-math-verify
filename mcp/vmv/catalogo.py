@@ -50,12 +50,13 @@ def _parse_contents(repo: Path) -> list[dict]:
     return families
 
 
-def _parse_challenges(lean_dir: Path) -> dict[str, dict]:
+def _parse_challenges(lean_dir: Path, origen: str = "openai") -> dict[str, dict]:
     out: dict[str, dict] = {}
     for js in sorted((lean_dir / "ComparatorChallenges").glob("*.json")):
         data = json.loads(js.read_text(encoding="utf-8"))
         out[js.stem] = {
             "reto": js.stem,
+            "origen": origen,
             "archivo_enunciado": f"ComparatorChallenges/{js.stem}.lean",
             "modulo_solucion": data["solution_module"],
             "teoremas": data.get("theorem_names", []),
@@ -64,7 +65,15 @@ def _parse_challenges(lean_dir: Path) -> dict[str, dict]:
                 "permitted_axioms", ["propext", "Quot.sound", "Classical.choice"]
             ),
         }
+        if origen != "openai":
+            out[js.stem]["lean_dir"] = str(lean_dir)
+            out[js.stem]["familia_vmf"] = data.get("vmf_family", "")
     return out
+
+
+def _origen(lean_dir: Path) -> str:
+    """Nombre de una fuente extra: la carpeta del proyecto (E:/vertex-math-formalize/lean -> vertex-math-formalize)."""
+    return (lean_dir.parent if lean_dir.name == "lean" else lean_dir).name
 
 
 _SECTION_RE = re.compile(r"\\cataloguesection\{([^}]*)\}|\\resultentry\{(\d{3})\}")
@@ -109,8 +118,23 @@ def construir(guardar: bool = True) -> dict:
 
     areas = _parse_areas(repo)
     for fam in families:
-        fam["tiene_lean"] = bool(fam["retos"])
+        fam["tiene_lean"] = bool(fam["retos"])   # solo lo que formalizó OpenAI
         fam["area"] = areas.get(fam["familia"], "")
+        fam["retos_vmf"] = []
+
+    # Fuentes extra (vertex-math-formalize): sus retos van aparte, en "retos_vmf", para no
+    # confundirlos con lo que publicó OpenAI ("tiene_lean" no cambia).
+    extra: dict[str, dict] = {}
+    conflictos: list[str] = []
+    for fuente in config.fuentes_extra():
+        for nombre, info in _parse_challenges(fuente, _origen(fuente)).items():
+            if nombre in challenges or nombre in extra:
+                conflictos.append(nombre)
+                continue
+            extra[nombre] = info
+            fam = by_num.get(info.get("familia_vmf", ""))
+            if fam is not None:
+                fam["retos_vmf"].append(nombre)
 
     catalogo = {
         "resumen": {
@@ -119,9 +143,12 @@ def construir(guardar: bool = True) -> dict:
             "familias_con_lean": sum(f["tiene_lean"] for f in families),
             "retos_comparator": len(challenges),
             "retos_sin_familia": sorted(set(challenges) - asignados),
+            "retos_fuentes_extra": len(extra),
+            "retos_extra_con_nombre_repetido": conflictos,
         },
+        "fuentes_extra": [str(p) for p in config.fuentes_extra()],
         "familias": families,
-        "retos": challenges,
+        "retos": {**challenges, **extra},
     }
     if guardar:
         config.ensure_dirs()
@@ -131,14 +158,21 @@ def construir(guardar: bool = True) -> dict:
     return catalogo
 
 
+def _mtime_fuentes() -> float:
+    """Lo más reciente entre CONTENTS.md, fuentes_extra.json y los .json de las fuentes extra."""
+    rutas = [config.REPO / "CONTENTS.md", config.FUENTES_FILE]
+    for fuente in config.fuentes_extra():
+        rutas += list((fuente / "ComparatorChallenges").glob("*.json"))
+    return max((p.stat().st_mtime for p in rutas if p.exists()), default=0.0)
+
+
 def cargar() -> dict:
-    """Carga el catálogo guardado; lo reconstruye si falta o si el repo cambió."""
-    contents = config.REPO / "CONTENTS.md"
-    if config.CATALOG_FILE.exists() and (
-        not contents.exists()
-        or config.CATALOG_FILE.stat().st_mtime >= contents.stat().st_mtime
-    ):
-        return json.loads(config.CATALOG_FILE.read_text(encoding="utf-8"))
+    """Carga el catálogo guardado; lo reconstruye si falta, si el repo cambió o si cambiaron
+    las fuentes extra."""
+    if config.CATALOG_FILE.exists() and config.CATALOG_FILE.stat().st_mtime >= _mtime_fuentes():
+        cat = json.loads(config.CATALOG_FILE.read_text(encoding="utf-8"))
+        if cat.get("fuentes_extra", []) == [str(p) for p in config.fuentes_extra()]:
+            return cat
     return construir()
 
 
@@ -168,6 +202,7 @@ def buscar(cat: dict, texto: str = "", solo_con_lean: bool = False, limite: int 
                 [f["familia"], f["titulo"], f["resumen"], f.get("area", "")]
                 + [m["titulo"] for m in f["manuscritos"]]
                 + f["retos"]  # también por nombre de reto: "RandomizedMeanPayoff" -> familia 104
+                + f.get("retos_vmf", [])
             ).lower()
             if coincide(blob, completa):
                 hits.append(f)
@@ -179,7 +214,9 @@ def buscar(cat: dict, texto: str = "", solo_con_lean: bool = False, limite: int 
     return hits[:limite]
 
 
-def enunciado_lean(reto: str) -> str:
-    """Texto del enunciado oficial (el archivo del reto, con `sorry`)."""
-    path = config.CHALLENGES_DIR / f"{reto}.lean"
+def enunciado_lean(reto: str, info: dict | None = None) -> str:
+    """Texto del enunciado oficial (el archivo del reto, con `sorry`), de OpenAI o de una fuente extra."""
+    if info is None:
+        info = cargar()["retos"].get(reto, {})
+    path = config.lean_dir_de(info) / "ComparatorChallenges" / f"{reto}.lean"
     return path.read_text(encoding="utf-8")

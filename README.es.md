@@ -160,6 +160,21 @@ de Windows. El comando se configura con `VMV_NANODA_CMD` (una lista JSON); por d
 
 Una sola verificación a la vez: dos compilaciones de Lean sobre la misma carpeta se pisan.
 
+### Fuentes extra (desde la 0.5.0)
+
+El verificador también puede leer otros proyectos Lean cuyos retos sigan el formato de OpenAI
+(`ComparatorChallenges/<Nombre>.lean` + `.json`), como vertex-math-formalize, un proyecto compañero que escribe
+enunciados para familias que OpenAI no formalizó. Crea `fuentes_extra.json` en la raíz del proyecto (está en el
+`.gitignore`):
+
+```json
+{ "fuentes": ["E:\\vertex-math-formalize\\lean"] }
+```
+
+o define `VMV_FUENTES_EXTRA` (rutas separadas por `;`). Esos retos salen en la ficha de su familia con la etiqueta
+"Vertex Math Formalize" y nunca cuentan como de OpenAI: `tiene_lean` y los 425 no cambian. El verificador solo lee
+esos proyectos; `lake` sí guarda su compilación en el `.lake` de cada uno.
+
 ## Estructura
 
 ```

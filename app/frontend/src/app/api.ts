@@ -11,6 +11,7 @@ export interface Familia {
   area: string;
   tiene_lean: boolean;
   retos: string[];
+  retos_vmf?: string[];
   semaforo: Semaforo;
   veredictos: Record<string, string>;
   resumen: string;
@@ -22,6 +23,7 @@ export interface Familia {
 
 export interface Reto {
   reto: string;
+  origen?: string;
   modulo_solucion: string;
   teoremas: string[];
   definiciones: string[];
@@ -97,6 +99,7 @@ export interface Declaracion {
 
 export interface Inventario {
   reto: string;
+  origen?: string;
   familia: { familia: string; titulo: string; area: string; resumen: string; manuscritos: Manuscrito[] } | null;
   teoremas: string[];
   imports: string[];

@@ -30,6 +30,9 @@ interface EstadoReto {
         <span class="num">{{ i18n.t('familiaW') }} {{ f.familia }} · {{ f.area }}</span>
         <h1 [innerHTML]="f.titulo | latex"></h1>
         <vm-semaforo [color]="f.semaforo" />
+        @if (f.retos_vmf?.length) {
+          <span class="chip-vmf">{{ i18n.t('vmfChip', { a: vmfVerificados(f), b: f.retos_vmf!.length }) }}</span>
+        }
       </header>
 
       <section class="dos">
@@ -54,10 +57,13 @@ interface EstadoReto {
 
       <section>
         <h2>{{ i18n.t('retosLean') }}</h2>
-        @if (!f.retos.length) {
+        @if (!f.retos.length && !f.retos_vmf?.length) {
           <div class="vm-hoja vacio">
             <p>{{ i18n.t('sinLeanFicha') }}</p>
           </div>
+        } @else if (!f.retos.length) {
+          <p class="aviso info">{{ i18n.t('vmfNota') }}</p>
+          @if (ocupado()) { <p class="aviso ambar" role="status">{{ ocupado() }}</p> }
         } @else {
           <p class="vm-suave">{{ i18n.t('retosP') }}</p>
           @if (ocupado()) { <p class="aviso ambar" role="status">{{ ocupado() }}</p> }
@@ -68,6 +74,7 @@ interface EstadoReto {
             <article class="reto vm-hoja">
               <header>
                 <h3 class="mono">{{ r.reto }}</h3>
+                @if (r.origen && r.origen !== 'openai') { <span class="origen">{{ i18n.t('vmfEtiqueta') }}</span> }
                 @if (st?.ultima; as u) {
                   <span class="veredicto" [attr.data-color]="VEREDICTO[u.veredicto]?.color">{{ i18n.veredicto(u.veredicto) }}</span>
                 }
@@ -136,6 +143,7 @@ interface EstadoReto {
     a[mat-button] .material-symbols-outlined { font-size: 18px; margin-right: 4px; }
     .aviso { background: #fbe9e8; border-left: 4px solid var(--vm-rojo); padding: 10px 14px; }
     .aviso.ambar { background: #fbf1df; border-color: var(--vm-ambar); }
+    .aviso.info { background: #e8f0f8; border-color: #3b6ea5; }
     .cabeza { margin-bottom: 28px; }
     .cabeza .num { color: var(--vm-suave); font-size: 0.95rem; }
     .cabeza h1 { margin: 4px 0 10px; }
@@ -151,6 +159,8 @@ interface EstadoReto {
     .reto header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
     .reto h3 { font-family: var(--vm-mono); font-size: 1.05rem; margin: 0; }
     .veredicto { font-weight: 600; font-size: 0.9rem; }
+    .chip-vmf { display: inline-flex; margin-left: 8px; font-size: 0.82rem; padding: 2px 10px; border-radius: 999px; border: 1px solid #3b6ea5; color: #2c5684; background: #e8f0f8; }
+    .origen { margin-left: 12px; margin-right: auto; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--vm-suave); color: var(--vm-suave); }
     .veredicto[data-color='verde'] { color: var(--vm-verde); }
     .veredicto[data-color='rojo'] { color: var(--vm-rojo); }
     .veredicto[data-color='amarillo'] { color: var(--vm-ambar); }
@@ -171,6 +181,10 @@ export class Ficha {
   numero = input.required<string>();
 
   protected readonly VEREDICTO = VEREDICTO;
+  /** Retos de vertex-math-formalize de esta familia cuya última verificación es VERIFICADO. */
+  protected vmfVerificados(f: Familia): number {
+    return (f.retos_vmf ?? []).filter(r => this.estados()[r]?.ultima?.veredicto === 'VERIFICADO').length;
+  }
   protected familia = signal<Familia | null>(null);
   protected estados = signal<Record<string, EstadoReto>>({});
   protected ocupado = signal<string | null>(null);
@@ -197,7 +211,8 @@ export class Ficha {
       const f = await this.api.familia(n);
       const historial = await this.api.historial();
       const est: Record<string, EstadoReto> = {};
-      for (const r of f.retos) {
+      // También los retos de vertex-math-formalize: sin esto su tarjeta no mostraría el resultado.
+      for (const r of [...f.retos, ...(f.retos_vmf ?? [])]) {
         const propias = historial.filter(h => h.reto === r);
         est[r] = { ultima: propias.at(-1) ?? null, trabajo: null, enunciado: null, verEnunciado: false };
       }

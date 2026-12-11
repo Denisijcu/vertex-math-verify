@@ -155,6 +155,20 @@ Windows drives. The command is set with `VMV_NANODA_CMD` (a JSON list); the defa
 
 Only one verification at a time: two Lean builds on the same folder step on each other.
 
+### Extra sources (since 0.5.0)
+
+The verifier can also read other Lean projects whose challenges follow OpenAI's format
+(`ComparatorChallenges/<Name>.lean` + `.json`), such as vertex-math-formalize, a companion project that
+writes statements for families OpenAI did not formalize. Create `fuentes_extra.json` in the project root (it is gitignored):
+
+```json
+{ "fuentes": ["E:\\vertex-math-formalize\\lean"] }
+```
+
+or set `VMV_FUENTES_EXTRA` (paths separated by `;`). Those challenges appear on their family's page with a
+"Vertex Math Formalize" label, never counted as OpenAI's: `tiene_lean` and the 425 stay as they are. The verifier
+only reads those projects; `lake` still writes its build output to their own `.lake` folder.
+
 ## Layout
 
 ```
